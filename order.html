@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0705">
+  <title>الطلب | زعرب للكنافة النابلسية</title>
+  <meta name="description" content="كمّل طلبك من زعرب وابعته على واتساب. الدفع كاش عند الاستلام.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.className+=' js';</script>
+</head>
+<body data-page="order">
+  <a class="skip" href="#main">تخطي للمحتوى</a>
+
+  <header class="hdr">
+    <a class="brand" href="index.html" aria-label="زعرب، الصفحة الرئيسية">زعرب</a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="items.html">الأصناف <span class="badge" data-cart-count hidden></span></a>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="display page-title">طلبك</h1>
+    </div>
+  </div>
+
+  <main class="wrap" id="main">
+    <div class="order-grid" id="orderGrid">
+
+      <section class="card" aria-labelledby="cartTitle">
+        <h2 id="cartTitle">الأصناف</h2>
+        <div id="lines"></div>
+        <div class="empty" id="empty">
+          <p>طلبك فاضي لسه.</p>
+          <a class="btn primary" href="items.html">شوف الأصناف</a>
+        </div>
+        <div class="sum" id="sumRow" hidden>
+          <span>الإجمالي</span>
+          <b id="total" aria-live="polite">٠ ج</b>
+        </div>
+      </section>
+
+      <form class="card" id="orderForm" novalidate hidden aria-labelledby="formTitle">
+        <h2 id="formTitle">بياناتك</h2>
+
+        <fieldset class="mode">
+          <legend>طريقة الاستلام</legend>
+          <input type="radio" name="mode" id="m-delivery" value="delivery" checked>
+          <label for="m-delivery">توصيل</label>
+          <input type="radio" name="mode" id="m-pickup" value="pickup">
+          <label for="m-pickup">استلام من الفرع</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-name">الاسم</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required data-err="e-name" aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-phone">رقم الموبايل</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" required data-err="e-phone" aria-describedby="e-phone" style="text-align:right">
+          <p class="err" id="e-phone" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-branch">الفرع</label>
+          <select id="f-branch" name="branch" required data-err="e-branch" aria-describedby="e-branch">
+            <option value="">اختار الفرع</option>
+          </select>
+          <p class="err" id="e-branch" role="alert"></p>
+        </div>
+
+        <div class="field" id="addrField">
+          <label for="f-address">العنوان</label>
+          <textarea id="f-address" name="address" rows="2" autocomplete="street-address" required data-err="e-address" aria-describedby="e-address"></textarea>
+          <p class="err" id="e-address" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-notes">ملاحظات <span class="opt">(اختياري)</span></label>
+          <textarea id="f-notes" name="notes" rows="2"></textarea>
+        </div>
+
+        <div class="cod" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+          <span>الدفع كاش عند الاستلام. مفيش دفع أونلاين.</span>
+        </div>
+
+        <div class="sum" style="margin-top:0;border-top:0;padding-top:0;margin-bottom:16px">
+          <span>الإجمالي</span>
+          <b id="total2" aria-live="polite">٠ ج</b>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary block" type="submit">ابعت الطلب على واتساب</button>
+          <a class="btn block" href="tel:+201010205071" data-phone>أو اتصل: <span class="phone">01010205071</span></a>
+        </div>
+        <p class="fallback" id="fallback" hidden role="status">لو واتساب ماتفتحش، <a id="fallbackLink" href="https://wa.me/201010205071" target="_blank" rel="noopener noreferrer">اضغط هنا</a>.</p>
+      </form>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="display">زعرب</div>
+    <p>للكنافة النابلسية · <a class="phone" href="tel:+201010205071" data-phone>01010205071</a></p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
